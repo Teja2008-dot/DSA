@@ -1,17 +1,10 @@
 class Solution:
-    def combinationSum(self, candidates: List[int], target: int) -> List[List[int]]:
-        def backtrack(remaining, combination, start):
-            if remaining == 0:
-                result.append(list(combination))
-                return
-            if remaining < 0:
-                return
-
-            for i in range(start, len(candidates)):
-                combination.append(candidates[i])
-                backtrack(remaining - candidates[i], combination, i)
-                combination.pop()
-
-        result = []
-        backtrack(target, [], 0)
-        return result
+    def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:
+        dp = [[] for _ in range(target + 1)]
+        dp[0] = [[]]
+        candidates.sort()
+        for c in candidates:
+            for n in range(c, target + 1):
+                for x in dp[n - c]:
+                    dp[n].append(x + [c])
+        return dp[target]
