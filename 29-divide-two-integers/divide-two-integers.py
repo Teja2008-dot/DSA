@@ -1,22 +1,30 @@
 class Solution:
     def divide(self, dividend: int, divisor: int) -> int:
-        if dividend == -2**31 and divisor == -1:
-            return 2**31 - 1
-        if dividend == -2**31 and divisor == 1:
-            return -2**31
+        INT_MAX = 2**31 - 1
+        INT_MIN = -2**31
 
-        negative = (dividend < 0) ^ (divisor < 0)
+        if dividend == INT_MIN and divisor == -1:
+            return INT_MAX
 
-        absDividend, absDivisor = abs(dividend), abs(divisor)
+        negative = (dividend < 0) != (divisor < 0)
+
+        dividend = abs(dividend)
+        divisor = abs(divisor)
 
         quotient = 0
 
-        while absDividend >= absDivisor:
-            tempDivisor, multiple = absDivisor, 1
-            while absDividend >= (tempDivisor << 1):
-                tempDivisor <<= 1
-                multiple <<= 1
-            absDividend -= tempDivisor
+        while dividend >= divisor:
+            value = divisor
+            multiple = 1
+
+            while dividend >= value + value:
+                value += value
+                multiple += multiple
+
+            dividend -= value
             quotient += multiple
 
-        return -quotient if negative else quotient
+        if negative:
+            quotient = -quotient
+
+        return quotient
